@@ -25,6 +25,8 @@
       color:var(--text);
     }
 
+    a{ color:inherit; }
+
     .wrap{ max-width:1200px; margin:0 auto; padding:28px 16px; }
     .layout{ display:grid; grid-template-columns: 320px 1fr; gap:18px; }
     @media (max-width:900px){ .layout{ grid-template-columns:1fr; } }
@@ -78,8 +80,49 @@
     .proj p{
       margin-top:8px;
       color:var(--muted);
-      line-height:1.6;
+      line-height:1.65;
       font-size:14px;
+    }
+
+    /* TECH STACK */
+    .tech-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width:900px){ .tech-grid{ grid-template-columns:1fr; } }
+
+    .tech-card{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fff;
+    }
+    .tech-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      font-size:16px;
+      margin-bottom:10px;
+    }
+    .tech-dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+    .pill-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .pill{
+      background:#f1f5f9;
+      border:1px solid var(--border);
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
     }
 
     .footer{
@@ -106,7 +149,7 @@
 
       <p class="bio">
         Senior Software Engineer with 8+ years of experience building scalable backend services
-        and enterprise-grade web applications using Python, Django, FastAPI, React, SQL,
+        and enterprise-grade applications using Python, Django, FastAPI, React, SQL,
         and microservices architecture.
       </p>
 
@@ -120,14 +163,63 @@
     <main class="card">
       <h1>👋 Hi there</h1>
       <p class="subtitle">
-        I design and build reliable, secure, and scalable systems for enterprise applications
+        I design and build secure, scalable systems for enterprise products
         across healthcare, banking, logistics, and large-scale platforms.
       </p>
 
       <div class="divider"></div>
 
       <section class="section">
-        <h2>📌 Featured Projects</h2>
+        <h2>🧰 Tech Stack</h2>
+
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-title"><span class="tech-dot" style="background:#2563eb;"></span>Frontend</div>
+            <div class="pill-wrap">
+              <span class="pill">React</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">TypeScript</span>
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+            </div>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-title"><span class="tech-dot" style="background:#7c3aed;"></span>Backend</div>
+            <div class="pill-wrap">
+              <span class="pill">Python</span>
+              <span class="pill">Django</span>
+              <span class="pill">FastAPI</span>
+              <span class="pill">REST APIs</span>
+              <span class="pill">Microservices</span>
+            </div>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-title"><span class="tech-dot" style="background:#16a34a;"></span>Databases</div>
+            <div class="pill-wrap">
+              <span class="pill">PostgreSQL</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">SQL</span>
+            </div>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-title"><span class="tech-dot" style="background:#f97316;"></span>Cloud & DevOps</div>
+            <div class="pill-wrap">
+              <span class="pill">AWS</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Kubernetes</span>
+              <span class="pill">CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="section">
+        <h2>📌 Featured Work</h2>
 
         <div class="grid">
 
@@ -135,10 +227,10 @@
             <b>Sysco — Enterprise Platform Modernization</b>
             <p>
               A large-scale enterprise application used by internal teams to manage product data,
-              supply chain operations, and business workflows. I worked on modernizing legacy systems
-              by building microservices-based backend APIs, integrating cloud services on AWS,
-              and developing responsive React-based user interfaces to improve performance,
-              scalability, and maintainability.
+              supply chain workflows, and operational processes. The project focused on modernizing
+              legacy systems by introducing microservices-based backend APIs and cloud-native
+              architectures. I worked on backend service development, API integrations, and React-based
+              UI enhancements to improve system performance, scalability, and maintainability.
             </p>
           </div>
 
@@ -146,8 +238,8 @@
             <b>BNSF Railway — Claims Processing System</b>
             <p>
               An internal workflow-driven system designed to manage union employee work-assignment
-              disputes. The application handles claim submissions, multi-stage reviews, approvals,
-              and arbitration processes. I contributed to backend services, business rule enforcement,
+              disputes. The platform supports claim submission, multi-stage reviews, approvals,
+              and arbitration processes. I contributed to implementing business rules, backend services,
               secure role-based access, audit logging, and end-to-end workflow tracking.
             </p>
           </div>
@@ -157,20 +249,18 @@
             <p>
               A healthcare data platform supporting electronic health records (EHR) for US hospitals.
               The system enables patient record management, clinical workflows, and integrations
-              with external healthcare systems. I worked on backend APIs, data processing,
-              and secure integrations while ensuring compliance with healthcare standards
-              and data privacy requirements.
+              with external healthcare systems. I worked on backend APIs, data processing pipelines,
+              and secure integrations while ensuring compliance with healthcare standards and data privacy.
             </p>
           </div>
 
           <div class="proj">
             <b>Independent Bank — Internal Banking Systems</b>
             <p>
-              An internal banking platform used for managing financial workflows, reporting,
-              and operational dashboards. I developed backend services and APIs,
-              implemented secure authentication and authorization mechanisms,
-              optimized database queries, and supported UI components to ensure
-              reliable and secure banking operations.
+              An internal banking platform used for managing financial workflows, operational dashboards,
+              and reporting. I developed backend services and APIs, implemented authentication and
+              authorization mechanisms, optimized database queries, and supported UI components
+              to ensure secure and reliable banking operations.
             </p>
           </div>
 
