@@ -8,90 +8,92 @@
   <style>
     :root{
       --bg:#f8fafc;
-      --panel:#ffffff;
+      --card:#ffffff;
       --border:#e5e7eb;
       --text:#0f172a;
       --muted:#475569;
       --muted2:#64748b;
       --accent:#2563eb;
+      --chip:#f1f5f9;
+      --shadow: 0 10px 28px rgba(0,0,0,0.06);
     }
 
     *{ box-sizing:border-box; }
-
     body{
       margin:0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
       background: var(--bg);
-      color:var(--text);
+      color: var(--text);
     }
-
-    a{ color:inherit; }
-
+    a{ color:inherit; text-decoration:none; }
     .wrap{ max-width:1200px; margin:0 auto; padding:28px 16px; }
-    .layout{ display:grid; grid-template-columns: 320px 1fr; gap:18px; }
-    @media (max-width:900px){ .layout{ grid-template-columns:1fr; } }
+    .layout{ display:grid; grid-template-columns: 340px 1fr; gap:18px; }
+    @media (max-width: 980px){ .layout{ grid-template-columns:1fr; } }
 
     .card{
-      background: var(--panel);
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
 
     /* LEFT */
     .avatar{
-      width:92px; height:92px; border-radius:50%;
-      border:1px solid var(--border);
-      overflow:hidden;
-      margin-bottom:14px;
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 14px;
     }
     .avatar img{ width:100%; height:100%; object-fit:cover; }
+    .name{ font-size:22px; font-weight:800; margin:0; }
+    .handle{ color:var(--muted2); margin:6px 0 12px; font-size:14px; }
+    .bio{ color:var(--muted); line-height:1.65; font-size:14px; margin:0 0 14px; }
 
-    .name{ font-size:22px; font-weight:700; margin:0; }
-    .handle{ color:var(--muted2); margin:6px 0 14px; font-size:14px; }
-    .bio{ color:var(--muted); line-height:1.55; font-size:14px; }
-
+    .btns{ display:grid; gap:10px; margin-top:12px; }
     .btn{
-      display:inline-flex; gap:8px; align-items:center;
+      display:flex; align-items:center; gap:10px;
       padding:10px 12px; border-radius:12px;
       border:1px solid var(--border);
-      background:#fff; text-decoration:none;
-      margin:6px 6px 0 0;
+      background:#fff;
+      font-weight:600;
     }
+    .btn:hover{ border-color: var(--accent); }
+    .meta{ margin-top:14px; color:var(--muted); font-size:14px; }
+    .meta div{ display:flex; gap:10px; align-items:center; margin:10px 0; }
+    .dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); }
 
     /* RIGHT */
     h1{ margin:0; font-size:26px; }
-    .subtitle{ color:var(--muted); line-height:1.6; margin-top:6px; }
+    .subtitle{ color:var(--muted); line-height:1.7; margin:8px 0 0; }
     .divider{ height:1px; background:var(--border); margin:16px 0; }
 
-    .section h2{ font-size:18px; margin-bottom:12px; }
+    .section h2{
+      margin:0 0 10px;
+      font-size:18px;
+      display:flex; gap:10px; align-items:center;
+    }
 
-    .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
-
-    .proj{
+    .pill-wrap{ display:flex; flex-wrap:wrap; gap:8px; }
+    .pill{
+      background: var(--chip);
       border:1px solid var(--border);
-      border-radius:14px;
-      padding:14px;
-      background:#fff;
-    }
-    .proj b{ font-size:15px; }
-    .proj p{
-      margin-top:8px;
-      color:var(--muted);
-      line-height:1.65;
-      font-size:14px;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+      color:#0f172a;
     }
 
-    /* TECH STACK */
+    /* Tech cards like screenshot */
     .tech-grid{
       display:grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap:16px;
     }
-    @media (max-width:900px){ .tech-grid{ grid-template-columns:1fr; } }
-
+    @media (max-width: 980px){ .tech-grid{ grid-template-columns:1fr; } }
     .tech-card{
       border:1px solid var(--border);
       border-radius:16px;
@@ -99,184 +101,294 @@
       background:#fff;
     }
     .tech-title{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-weight:700;
-      font-size:16px;
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; font-size:16px;
       margin-bottom:10px;
     }
-    .tech-dot{
-      width:12px;
-      height:12px;
-      border-radius:50%;
+    .tech-dot{ width:12px; height:12px; border-radius:50%; }
+
+    /* Project cards */
+    .proj-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
     }
-    .pill-wrap{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .pill{
-      background:#f1f5f9;
+    @media (max-width: 980px){ .proj-grid{ grid-template-columns:1fr; } }
+
+    .proj{
       border:1px solid var(--border);
-      padding:6px 12px;
-      border-radius:999px;
-      font-size:13px;
-      font-weight:600;
+      border-radius:16px;
+      padding:16px;
+      background:#fff;
+    }
+    .proj-title{ font-weight:900; font-size:15px; margin:0; }
+    .proj-sub{ color:var(--muted2); font-size:13px; margin:6px 0 10px; }
+    .proj p{ margin:0 0 10px; color:var(--muted); line-height:1.65; font-size:14px; }
+    ul{ margin:8px 0 0 18px; padding:0; color:var(--muted); line-height:1.65; font-size:14px; }
+    .tech-used{ margin-top:10px; font-size:13px; color:var(--muted2); }
+    .highlight{
+      border-left:4px solid var(--accent);
+      padding:12px 14px;
+      background:#f1f7ff;
+      border-radius:14px;
+      border:1px solid #dbeafe;
+      color:#0f172a;
     }
 
     .footer{
-      margin-top:20px;
+      margin-top:18px;
       text-align:center;
-      font-size:13px;
       color:var(--muted2);
+      font-size:13px;
     }
   </style>
 </head>
 
 <body>
-<div class="wrap">
-  <div class="layout">
+  <div class="wrap">
+    <div class="layout">
 
-    <!-- LEFT -->
-    <aside class="card">
-      <div class="avatar">
-        <img src="assets/profile.jpg" alt="Tharun Pudi">
-      </div>
-
-      <p class="name">Tharun Pudi</p>
-      <p class="handle">@TharunPudi</p>
-
-      <p class="bio">
-        Senior Software Engineer with 8+ years of experience building scalable backend services
-        and enterprise-grade applications using Python, Django, FastAPI, React, SQL,
-        and microservices architecture.
-      </p>
-
-      <a class="btn" href="assets/resume/Venkata Sai Tharun Pudi.pdf" download>📄 Resume</a>
-      <a class="btn" href="mailto:tharunpudi4@gmail.com">✉️ Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2" target="_blank">🔗 LinkedIn</a>
-      <a class="btn" href="https://github.com/TharunPudi" target="_blank">💻 GitHub</a>
-    </aside>
-
-    <!-- RIGHT -->
-    <main class="card">
-      <h1>👋 Hi there</h1>
-      <p class="subtitle">
-        I design and build secure, scalable systems for enterprise products
-        across healthcare, banking, logistics, and large-scale platforms.
-      </p>
-
-      <div class="divider"></div>
-
-      <section class="section">
-        <h2>🧰 Tech Stack</h2>
-
-        <div class="tech-grid">
-          <div class="tech-card">
-            <div class="tech-title"><span class="tech-dot" style="background:#2563eb;"></span>Frontend</div>
-            <div class="pill-wrap">
-              <span class="pill">React</span>
-              <span class="pill">JavaScript</span>
-              <span class="pill">TypeScript</span>
-              <span class="pill">HTML</span>
-              <span class="pill">CSS</span>
-            </div>
-          </div>
-
-          <div class="tech-card">
-            <div class="tech-title"><span class="tech-dot" style="background:#7c3aed;"></span>Backend</div>
-            <div class="pill-wrap">
-              <span class="pill">Python</span>
-              <span class="pill">Django</span>
-              <span class="pill">FastAPI</span>
-              <span class="pill">REST APIs</span>
-              <span class="pill">Microservices</span>
-            </div>
-          </div>
-
-          <div class="tech-card">
-            <div class="tech-title"><span class="tech-dot" style="background:#16a34a;"></span>Databases</div>
-            <div class="pill-wrap">
-              <span class="pill">PostgreSQL</span>
-              <span class="pill">MySQL</span>
-              <span class="pill">SQL</span>
-            </div>
-          </div>
-
-          <div class="tech-card">
-            <div class="tech-title"><span class="tech-dot" style="background:#f97316;"></span>Cloud & DevOps</div>
-            <div class="pill-wrap">
-              <span class="pill">AWS</span>
-              <span class="pill">Docker</span>
-              <span class="pill">Kubernetes</span>
-              <span class="pill">CI/CD</span>
-            </div>
-          </div>
+      <!-- LEFT -->
+      <aside class="card">
+        <div class="avatar" title="assets/profile.jpg">
+          <img src="assets/profile.jpg" alt="Tharun Pudi"
+               onerror="this.style.display='none'; this.parentElement.textContent='👤'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center';" />
         </div>
-      </section>
 
-      <div class="divider"></div>
+        <p class="name">Tharun Pudi</p>
+        <p class="handle">@TharunPudi</p>
 
-      <section class="section">
-        <h2>📌 Featured Work</h2>
+        <p class="bio">
+          Senior Software Engineer with 8+ years of experience delivering enterprise applications across
+          healthcare (EHR), banking, and logistics. Strong in backend APIs, microservices, cloud deployment,
+          and building clean, maintainable UI integrations.
+        </p>
 
-        <div class="grid">
-
-          <div class="proj">
-            <b>Sysco — Enterprise Platform Modernization</b>
-            <p>
-              A large-scale enterprise application used by internal teams to manage product data,
-              supply chain workflows, and operational processes. The project focused on modernizing
-              legacy systems by introducing microservices-based backend APIs and cloud-native
-              architectures. I worked on backend service development, API integrations, and React-based
-              UI enhancements to improve system performance, scalability, and maintainability.
-            </p>
-          </div>
-
-          <div class="proj">
-            <b>BNSF Railway — Claims Processing System</b>
-            <p>
-              An internal workflow-driven system designed to manage union employee work-assignment
-              disputes. The platform supports claim submission, multi-stage reviews, approvals,
-              and arbitration processes. I contributed to implementing business rules, backend services,
-              secure role-based access, audit logging, and end-to-end workflow tracking.
-            </p>
-          </div>
-
-          <div class="proj">
-            <b>Innovaccer — Healthcare EHR Platform</b>
-            <p>
-              A healthcare data platform supporting electronic health records (EHR) for US hospitals.
-              The system enables patient record management, clinical workflows, and integrations
-              with external healthcare systems. I worked on backend APIs, data processing pipelines,
-              and secure integrations while ensuring compliance with healthcare standards and data privacy.
-            </p>
-          </div>
-
-          <div class="proj">
-            <b>Independent Bank — Internal Banking Systems</b>
-            <p>
-              An internal banking platform used for managing financial workflows, operational dashboards,
-              and reporting. I developed backend services and APIs, implemented authentication and
-              authorization mechanisms, optimized database queries, and supported UI components
-              to ensure secure and reliable banking operations.
-            </p>
-          </div>
-
+        <div class="btns">
+          <a class="btn" href="assets/resume/Venkata Sai Tharun Pudi.pdf" download>📄 Download Resume</a>
+          <a class="btn" href="mailto:tharunpudi4@gmail.com">✉️ Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+          <a class="btn" href="https://github.com/TharunPudi" target="_blank" rel="noreferrer">💻 GitHub</a>
         </div>
-      </section>
 
-      <div class="footer">
-        © <span id="year"></span> Tharun Pudi • Hosted on GitHub Pages
-      </div>
-    </main>
+        <div class="meta">
+          <div><span class="dot"></span> Open to: Backend / Full-Stack roles</div>
+          <div>📍 United States</div>
+          <div>🎯 Focus: Python • Microservices • AWS</div>
+        </div>
+      </aside>
 
+      <!-- RIGHT -->
+      <main class="card">
+        <h1>👋 Hi there</h1>
+        <p class="subtitle">
+          I build secure, scalable systems and clean user experiences for enterprise platforms.
+          My strength is turning business workflows into reliable APIs, services, and maintainable applications.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- What I'm looking for -->
+        <section class="section">
+          <h2>✅ What I’m Looking For</h2>
+          <div class="highlight">
+            I’m looking for backend or full-stack roles focused on <b>Python</b>, <b>microservices</b>, and <b>cloud-native</b> platforms.
+            I’m especially interested in building secure enterprise products in healthcare, finance, or SaaS.
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Top Skills (quick keywords) -->
+        <section class="section">
+          <h2>🧩 Top Skills</h2>
+          <div class="pill-wrap">
+            <span class="pill">REST APIs</span>
+            <span class="pill">Microservices</span>
+            <span class="pill">OAuth2 / JWT</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">AWS</span>
+            <span class="pill">Docker</span>
+            <span class="pill">CI/CD</span>
+            <span class="pill">React Integration</span>
+            <span class="pill">System Design</span>
+            <span class="pill">Agile</span>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Tech stack (screenshot style) -->
+        <section class="section">
+          <h2>🧰 Tech Stack</h2>
+
+          <div class="tech-grid">
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#2563eb"></span>Frontend Development</div>
+              <div class="pill-wrap">
+                <span class="pill">React.js</span>
+                <span class="pill">JavaScript</span>
+                <span class="pill">TypeScript</span>
+                <span class="pill">HTML5</span>
+                <span class="pill">CSS3</span>
+                <span class="pill">Responsive UI</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#7c3aed"></span>Backend & Microservices</div>
+              <div class="pill-wrap">
+                <span class="pill">Python</span>
+                <span class="pill">Django / DRF</span>
+                <span class="pill">FastAPI</span>
+                <span class="pill">Flask</span>
+                <span class="pill">REST API Design</span>
+                <span class="pill">Microservices</span>
+                <span class="pill">JWT / OAuth2</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#16a34a"></span>Databases & Storage</div>
+              <div class="pill-wrap">
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">MySQL</span>
+                <span class="pill">SQL</span>
+                <span class="pill">Query Optimization</span>
+                <span class="pill">ORM</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#f97316"></span>Cloud & DevOps</div>
+              <div class="pill-wrap">
+                <span class="pill">AWS</span>
+                <span class="pill">Docker</span>
+                <span class="pill">Kubernetes</span>
+                <span class="pill">CI/CD (Jenkins)</span>
+                <span class="pill">GitHub Actions</span>
+                <span class="pill">Git</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#ef4444"></span>Testing & Monitoring</div>
+              <div class="pill-wrap">
+                <span class="pill">Unit Testing</span>
+                <span class="pill">Postman</span>
+                <span class="pill">Logging</span>
+                <span class="pill">Monitoring</span>
+              </div>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-title"><span class="tech-dot" style="background:#10b981"></span>Enterprise</div>
+              <div class="pill-wrap">
+                <span class="pill">System Design</span>
+                <span class="pill">API Integrations</span>
+                <span class="pill">Security Best Practices</span>
+                <span class="pill">Enterprise Workflows</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Projects -->
+        <section class="section">
+          <h2>📌 Featured Work</h2>
+
+          <div class="proj-grid">
+            <div class="proj">
+              <p class="proj-title">Sysco — Enterprise Platform Modernization</p>
+              <p class="proj-sub">Enterprise modernization • Microservices • Cloud</p>
+              <p>
+                Modernized enterprise systems used for product data and operational workflows by building scalable backend services,
+                improving API integrations, and supporting UI improvements for internal teams.
+              </p>
+              <b>Key Contributions</b>
+              <ul>
+                <li>Designed and developed REST APIs and microservices supporting core business workflows.</li>
+                <li>Integrated services with databases and external systems with strong validation and error handling.</li>
+                <li>Collaborated in Agile sprints, worked closely with QA and product stakeholders.</li>
+                <li>Improved maintainability through clean service layering and reusable components.</li>
+              </ul>
+              <div class="tech-used"><b>Tech Used:</b> Python, Django/FastAPI, React, PostgreSQL, AWS, Docker, CI/CD</div>
+            </div>
+
+            <div class="proj">
+              <p class="proj-title">BNSF Railway — Claims Processing System</p>
+              <p class="proj-sub">Workflow platform • Audit trail • Role-based access</p>
+              <p>
+                Workflow-driven platform to manage union employee work-assignment disputes from submission through review,
+                discussion, and arbitration with strict workflow rules and audit tracking.
+              </p>
+              <b>Key Contributions</b>
+              <ul>
+                <li>Implemented workflow rules and validations across claim lifecycle stages.</li>
+                <li>Built secure role-based access and audit logging for transparency and compliance.</li>
+                <li>Developed APIs to route claims to the right reviewers and track decisions.</li>
+                <li>Handled error scenarios and ensured data integrity across stages.</li>
+              </ul>
+              <div class="tech-used"><b>Tech Used:</b> Backend APIs, Microservices, SQL, Security (RBAC), Logging</div>
+            </div>
+
+            <div class="proj">
+              <p class="proj-title">Innovaccer — Healthcare EHR Platform</p>
+              <p class="proj-sub">EHR workflows • Healthcare integrations • Data privacy</p>
+              <p>
+                Healthcare platform supporting electronic health records for US hospitals, enabling patient record management,
+                clinical workflows, and integrations with external healthcare systems.
+              </p>
+              <b>Key Contributions</b>
+              <ul>
+                <li>Developed backend APIs for patient data and workflow processing.</li>
+                <li>Supported secure integrations and ensured privacy-first handling of sensitive data.</li>
+                <li>Worked with large datasets and optimized query/API performance for reliability.</li>
+                <li>Collaborated with cross-functional teams to deliver stable releases.</li>
+              </ul>
+              <div class="tech-used"><b>Tech Used:</b> Python APIs, SQL, Integrations, Security best practices</div>
+            </div>
+
+            <div class="proj">
+              <p class="proj-title">Independent Bank — Internal Banking Systems</p>
+              <p class="proj-sub">Banking workflows • Dashboards • Secure services</p>
+              <p>
+                Internal platform supporting operational workflows and reporting dashboards for banking teams,
+                focusing on secure services, reliable data access, and stable performance.
+              </p>
+              <b>Key Contributions</b>
+              <ul>
+                <li>Built backend services and APIs to support banking operations and reporting needs.</li>
+                <li>Implemented authentication/authorization patterns and secure access controls.</li>
+                <li>Optimized database queries and improved API response times for key flows.</li>
+                <li>Supported UI integration and ensured end-to-end stability with QA.</li>
+              </ul>
+              <div class="tech-used"><b>Tech Used:</b> Backend APIs, SQL, Security, Performance tuning</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <h2>📩 Contact</h2>
+          <p class="subtitle" style="margin:0;">
+            If you’re hiring for backend or full-stack roles, feel free to reach out via email or LinkedIn.
+          </p>
+        </section>
+
+        <div class="footer">
+          © <span id="year"></span> Tharun Pudi • Hosted on GitHub Pages
+        </div>
+      </main>
+
+    </div>
   </div>
-</div>
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
