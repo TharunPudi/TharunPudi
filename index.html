@@ -7,78 +7,83 @@
 
   <style>
     :root{
-      --bg:#ffffff;
+      --bg:#f7f9fc;
+      --card:#ffffff;
       --text:#0f172a;
       --muted:#475569;
       --muted2:#64748b;
       --border:#e5e7eb;
       --accent:#2563eb;
+      --accent2:#0ea5e9;
       --chip:#f1f5f9;
-      --shadow: 0 10px 26px rgba(2,6,23,.06);
+      --shadow: 0 14px 36px rgba(2,6,23,.08);
+      --shadow2: 0 8px 20px rgba(2,6,23,.06);
+      --radius: 18px;
     }
 
     *{ box-sizing:border-box; }
     body{
       margin:0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      background:
+        radial-gradient(900px 520px at 18% 10%, rgba(37,99,235,.12), transparent 55%),
+        radial-gradient(850px 520px at 85% 20%, rgba(14,165,233,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.65;
     }
     a{ color:inherit; text-decoration:none; }
-    .wrap{ max-width: 980px; margin: 0 auto; padding: 34px 16px 48px; }
+    .wrap{ max-width: 1120px; margin: 0 auto; padding: 34px 16px 54px; }
 
-    /* HEADER */
+    /* Top hero (NOT resume-like) */
     .hero{
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 60%, rgba(37,99,235,.03) 100%);
+      border:1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
       box-shadow: var(--shadow);
-      background:#fff;
+      padding: 26px;
     }
     .heroTop{
       display:flex;
-      align-items:center;
+      align-items:flex-start;
       justify-content:space-between;
       gap:18px;
       flex-wrap:wrap;
     }
-    .who{
+    .profile{
       display:flex;
       gap:16px;
       align-items:center;
       flex-wrap:wrap;
     }
     .avatar{
-      width:84px;
-      height:84px;
-      border-radius:14px; /* professional (not too casual) */
-      border:1px solid var(--border);
+      width:94px; height:94px;
+      border-radius: 22px;
       overflow:hidden;
+      border:1px solid var(--border);
       background:#fff;
-      display:grid;
-      place-items:center;
-      flex:0 0 auto;
+      display:grid; place-items:center;
+      box-shadow: var(--shadow2);
     }
     .avatar img{ width:100%; height:100%; object-fit:cover; }
 
-    h1{
-      font-size: 40px;         /* bigger name */
+    .name{
       margin:0;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-size: 38px;
+      line-height:1.1;
+      letter-spacing:-0.03em;
     }
-    .role{
+    .tagline{
       margin:8px 0 0;
-      font-size: 15px;
       color: var(--muted2);
       font-weight: 650;
+      font-size: 15px;
     }
 
-    .ctaRow{
+    .cta{
       display:flex;
-      gap:10px;
       flex-wrap:wrap;
+      gap:10px;
       justify-content:flex-end;
     }
     .btn{
@@ -86,80 +91,93 @@
       align-items:center;
       gap:8px;
       padding:10px 12px;
-      border-radius:12px;
+      border-radius: 12px;
       border:1px solid var(--border);
       background:#fff;
-      font-weight: 650;
+      font-weight:700;
       font-size: 14px;
+      box-shadow: 0 4px 12px rgba(2,6,23,.04);
     }
     .btn.primary{
-      border-color: rgba(37,99,235,.35);
-      background: #eff6ff;
-      color:#0b2a6f;
+      background: var(--accent);
+      border-color: var(--accent);
+      color:#fff;
     }
     .btn:hover{ border-color: var(--accent); }
 
-    .headline{
-      margin: 14px 0 0;
+    .intro{
+      margin: 16px 0 0;
       color: var(--muted);
       font-size: 15px;
-      max-width: 860px;
+      max-width: 900px;
     }
 
-    .meta{
+    .badges{
+      margin-top: 14px;
       display:flex;
-      gap:10px;
       flex-wrap:wrap;
-      margin-top:14px;
-      color: var(--muted2);
-      font-size: 13px;
-      font-weight: 650;
+      gap:10px;
     }
-    .meta span{
-      padding:6px 10px;
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
       border-radius:999px;
-      background: #f8fafc;
       border:1px solid var(--border);
+      background:#fff;
+      color: var(--muted2);
+      font-weight: 700;
+      font-size: 13px;
     }
     .dot{
-      width:10px; height:10px; border-radius:50%;
+      width:10px; height:10px;
+      border-radius:50%;
       background: var(--accent);
       display:inline-block;
-      margin-right:6px;
     }
 
-    /* SECTIONS */
-    .section{
-      margin-top: 22px; /* more spacing */
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      background:#fff;
-      box-shadow: var(--shadow);
+    /* Section grid (cards) */
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
     }
-    .sectionHead{
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      .cta{ justify-content:flex-start; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+    }
+    .cardHead{
       display:flex;
-      align-items:baseline;
+      align-items:center;
       justify-content:space-between;
       gap:12px;
       margin-bottom: 10px;
     }
-    .sectionHead h2{
+    .card h2{
       margin:0;
-      font-size: 18px; /* bigger */
-      font-weight: 850;
+      font-size: 16px;
+      font-weight: 900;
       letter-spacing: -0.01em;
     }
     .rule{
       height:2px;
-      width:48px;
-      background: var(--accent);
-      border-radius: 999px;
-      margin-top: 10px;
-      margin-bottom: 14px;
+      width:42px;
+      border-radius:999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: 10px 0 12px;
     }
 
-    /* chips */
+    /* Chips */
     .chips{ display:flex; flex-wrap:wrap; gap:8px; }
     .chip{
       background: var(--chip);
@@ -167,43 +185,127 @@
       padding:7px 12px;
       border-radius:999px;
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 700;
       color:#0f172a;
     }
 
-    /* grids */
-    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
-    @media (max-width: 820px){ .grid2{ grid-template-columns: 1fr; } }
-
-    .box{
-      border:1px solid var(--border);
-      border-radius:16px;
-      padding:16px;
-      background:#fff;
+    /* Tech stack category cards */
+    .techGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .box h3{
-      margin:0 0 8px;
+    @media (max-width: 820px){
+      .techGrid{ grid-template-columns: 1fr; }
+    }
+    .techCard{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+    }
+    .techTitle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .techDot{
+      width:12px; height:12px; border-radius:50%;
+      background: var(--accent);
+    }
+
+    /* Projects showcase (portfolio-style, not resume-style) */
+    .projects{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px){
+      .projects{ grid-template-columns: 1fr; }
+    }
+    .project{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .project::before{
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0;
+      height:4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .project h3{
+      margin:0;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 950;
       letter-spacing:-0.01em;
     }
-    .box p{
+    .project .meta{
+      margin:6px 0 10px;
+      color: var(--muted2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .project p{
       margin:0;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.65;
+    }
+    .project ul{
+      margin: 10px 0 0 18px;
+      padding:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .project .tech{
+      margin-top: 12px;
+      color: var(--muted2);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .actions{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .linkBtn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 11px;
+      border-radius: 12px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .linkBtn:hover{ border-color: var(--accent); }
+
+    /* Contact card */
+    .contactRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
     }
 
-    /* project */
-    .projTitle{ font-size: 15px; font-weight: 900; margin:0; }
-    .projSub{ margin:6px 0 10px; font-size:13px; font-weight:650; color:var(--muted2); }
-    ul{ margin: 10px 0 0 18px; padding:0; color: var(--muted); font-size:14px; line-height:1.7; }
-    .techUsed{ margin-top:10px; font-size: 13px; color: var(--muted2); font-weight: 650; }
-
     .footer{
-      margin-top: 18px;
+      margin-top: 22px;
       text-align:center;
-      font-size: 13px;
       color: var(--muted2);
+      font-size: 13px;
     }
   </style>
 </head>
@@ -211,80 +313,96 @@
 <body>
   <div class="wrap">
 
-    <!-- HEADER -->
+    <!-- HERO -->
     <header class="hero">
       <div class="heroTop">
-        <div class="who">
+        <div class="profile">
           <div class="avatar" title="assets/profile.jpg">
             <img src="assets/profile.jpg" alt="Tharun Pudi"
-                 onerror="this.style.display='none'; this.parentElement.textContent='👤';" />
+              onerror="this.style.display='none'; this.parentElement.textContent='👤';" />
           </div>
           <div>
-            <h1>Tharun Pudi</h1>
-            <div class="role">Senior Software Engineer | Frontend • Backend • Full Stack</div>
+            <h1 class="name">Tharun Pudi</h1>
+            <div class="tagline">Senior Software Engineer • Frontend • Backend • Full Stack</div>
           </div>
         </div>
 
-        <div class="ctaRow">
-          <a class="btn primary" href="assets/resume/Venkata Sai Tharun Pudi.pdf" download>📄 Download Resume</a>
+        <div class="cta">
+          <a class="btn primary" href="assets/resume/Venkata Sai Tharun Pudi.pdf" download>📄 Resume</a>
           <a class="btn" href="mailto:tharunpudi4@gmail.com">✉️ Email</a>
           <a class="btn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
           <a class="btn" href="https://github.com/TharunPudi" target="_blank" rel="noreferrer">💻 GitHub</a>
         </div>
       </div>
 
-      <p class="headline">
+      <p class="intro">
         Hi, this is Tharun Pudi. Senior Software Engineer with over 8 years of experience across frontend, backend, and full-stack development.
         I build secure, scalable systems and clean user experiences, translating complex business workflows into reliable APIs,
         microservices, and maintainable applications for enterprise-grade platforms.
       </p>
 
-      <div class="meta">
-        <span><span class="dot"></span>Open to C2C • Remote • Onsite</span>
-        <span>📍 United States</span>
-        <span>🎯 APIs • Microservices • Cloud • UI Integration</span>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span> Open to C2C • Remote • Onsite</span>
+        <span class="badge">📍 United States</span>
+        <span class="badge">Focus: APIs • Microservices • Cloud • UI Integration</span>
       </div>
     </header>
 
-    <!-- WHAT I'M LOOKING FOR -->
-    <section class="section">
-      <div class="sectionHead">
-        <h2>What I’m Looking For</h2>
-      </div>
-      <div class="rule"></div>
-      <p style="margin:0; color:var(--muted); font-size:14px;">
-        Open to C2C, remote, and onsite opportunities across frontend, backend, and full-stack engineering.
-        Looking to contribute to teams building scalable, secure, production-ready software.
-      </p>
-    </section>
+    <!-- CARDS ROW -->
+    <section class="grid">
+      <!-- Left: what I do + strengths -->
+      <div class="card">
+        <div class="cardHead">
+          <h2>What I Do</h2>
+        </div>
+        <div class="rule"></div>
+        <p style="margin:0; color:var(--muted); font-size:14px;">
+          I help teams ship production-ready software by building scalable services, well-structured APIs,
+          and user-friendly interfaces. I work across the stack with an emphasis on reliability, security,
+          performance, and clean architecture.
+        </p>
 
-    <!-- TOP SKILLS -->
-    <section class="section">
-      <div class="sectionHead"><h2>Top Skills</h2></div>
-      <div class="rule"></div>
-      <div class="chips">
-        <span class="chip">Frontend Engineering</span>
-        <span class="chip">Backend APIs</span>
-        <span class="chip">Full-Stack Development</span>
-        <span class="chip">Microservices</span>
-        <span class="chip">OAuth2 / JWT</span>
-        <span class="chip">SQL & Data Modeling</span>
-        <span class="chip">AWS</span>
-        <span class="chip">Docker</span>
-        <span class="chip">CI/CD</span>
-        <span class="chip">System Design</span>
-        <span class="chip">Agile</span>
+        <div style="height:14px;"></div>
+
+        <div class="chips">
+          <span class="chip">API Design</span>
+          <span class="chip">Microservices</span>
+          <span class="chip">Cloud Delivery</span>
+          <span class="chip">Auth & Security</span>
+          <span class="chip">Performance</span>
+          <span class="chip">UI Integration</span>
+        </div>
+      </div>
+
+      <!-- Right: availability + quick contact -->
+      <div class="card">
+        <div class="cardHead">
+          <h2>Availability</h2>
+        </div>
+        <div class="rule"></div>
+        <p style="margin:0; color:var(--muted); font-size:14px;">
+          Open to C2C, remote, and onsite opportunities across frontend, backend, and full-stack roles.
+        </p>
+
+        <div style="height:14px;"></div>
+
+        <div class="contactRow">
+          <a class="linkBtn" href="mailto:tharunpudi4@gmail.com">✉️ Email</a>
+          <a class="linkBtn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+        </div>
       </div>
     </section>
 
     <!-- TECH STACK -->
-    <section class="section">
-      <div class="sectionHead"><h2>Tech Stack</h2></div>
+    <section class="card" style="margin-top:16px;">
+      <div class="cardHead">
+        <h2>Tech Stack</h2>
+      </div>
       <div class="rule"></div>
 
-      <div class="grid2">
-        <div class="box">
-          <h3>Frontend Development</h3>
+      <div class="techGrid">
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#2563eb;"></span>Frontend Development</div>
           <div class="chips">
             <span class="chip">React</span>
             <span class="chip">JavaScript</span>
@@ -295,21 +413,20 @@
           </div>
         </div>
 
-        <div class="box">
-          <h3>Backend & Microservices</h3>
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#7c3aed;"></span>Backend & Microservices</div>
           <div class="chips">
             <span class="chip">Python</span>
             <span class="chip">Django / DRF</span>
             <span class="chip">FastAPI</span>
             <span class="chip">Flask</span>
-            <span class="chip">REST API Design</span>
+            <span class="chip">REST APIs</span>
             <span class="chip">Microservices</span>
-            <span class="chip">OAuth2 / JWT</span>
           </div>
         </div>
 
-        <div class="box">
-          <h3>Databases & Storage</h3>
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#16a34a;"></span>Databases</div>
           <div class="chips">
             <span class="chip">PostgreSQL</span>
             <span class="chip">MySQL</span>
@@ -319,8 +436,8 @@
           </div>
         </div>
 
-        <div class="box">
-          <h3>Cloud & DevOps</h3>
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#f97316;"></span>Cloud & DevOps</div>
           <div class="chips">
             <span class="chip">AWS</span>
             <span class="chip">Docker</span>
@@ -331,8 +448,8 @@
           </div>
         </div>
 
-        <div class="box">
-          <h3>Testing & Monitoring</h3>
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#ef4444;"></span>Testing & Observability</div>
           <div class="chips">
             <span class="chip">Unit Testing</span>
             <span class="chip">Postman</span>
@@ -341,133 +458,129 @@
           </div>
         </div>
 
-        <div class="box">
-          <h3>Enterprise</h3>
+        <div class="techCard">
+          <div class="techTitle"><span class="techDot" style="background:#10b981;"></span>Engineering Practices</div>
           <div class="chips">
             <span class="chip">System Design</span>
-            <span class="chip">API Integrations</span>
-            <span class="chip">Security Best Practices</span>
-            <span class="chip">Enterprise Workflows</span>
+            <span class="chip">Code Reviews</span>
+            <span class="chip">Agile</span>
+            <span class="chip">Secure Coding</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE SNAPSHOT -->
-    <section class="section">
-      <div class="sectionHead"><h2>Experience Snapshot</h2></div>
-      <div class="rule"></div>
-
-      <div class="grid2">
-        <div class="box">
-          <h3>Senior Software Engineer</h3>
-          <p>Enterprise Applications • Cloud • Microservices • UI Integration</p>
-          <div class="chips" style="margin-top:10px;">
-            <span class="chip">APIs</span>
-            <span class="chip">Microservices</span>
-            <span class="chip">AWS</span>
-            <span class="chip">React Integration</span>
-          </div>
-        </div>
-
-        <div class="box">
-          <h3>Delivery Style</h3>
-          <ul>
-            <li>Works closely with product, QA, and cross-functional teams.</li>
-            <li>Focus on clean architecture, reliability, and maintainability.</li>
-            <li>Strong emphasis on security, performance, and scalable design.</li>
-          </ul>
         </div>
       </div>
     </section>
 
     <!-- FEATURED WORK -->
-    <section class="section">
-      <div class="sectionHead"><h2>Featured Work</h2></div>
+    <section class="card" style="margin-top:16px;">
+      <div class="cardHead">
+        <h2>Featured Work</h2>
+      </div>
       <div class="rule"></div>
 
-      <div class="grid2">
-        <div class="box">
-          <p class="projTitle">Sysco — Enterprise Platform Modernization</p>
-          <p class="projSub">Enterprise modernization • Microservices • Cloud</p>
-          <p style="margin:0; color:var(--muted); font-size:14px;">
-            Modernized enterprise systems used for operational workflows by building scalable backend services,
-            improving API integrations, and supporting UI improvements for internal teams.
+      <div class="projects">
+        <article class="project">
+          <h3>Sysco — Enterprise Platform Modernization</h3>
+          <div class="meta">Enterprise modernization • Microservices • Cloud delivery</div>
+          <p>
+            Modernized enterprise workflows by building scalable services and improving integrations to support operational teams
+            and internal web experiences.
           </p>
-          <b style="display:block; margin-top:10px;">Key Contributions</b>
           <ul>
-            <li>Designed and developed REST APIs and microservices supporting core workflows.</li>
-            <li>Integrated services with databases and external systems with validation and error handling.</li>
-            <li>Collaborated in Agile sprints with QA and stakeholders to deliver stable releases.</li>
-            <li>Improved maintainability through clean service layering and reusable components.</li>
+            <li>Built and maintained REST APIs and service components for critical workflows.</li>
+            <li>Improved reliability and performance with clean error handling and validation patterns.</li>
+            <li>Partnered with cross-functional teams to deliver features in Agile sprints.</li>
+            <li>Supported UI integration by aligning API contracts and data models.</li>
           </ul>
-          <div class="techUsed"><b>Tech Used:</b> Python, Django/FastAPI, React, PostgreSQL, AWS, Docker, CI/CD</div>
-        </div>
+          <div class="tech"><b>Tech:</b> Python, Django/FastAPI, React, PostgreSQL, AWS, Docker, CI/CD</div>
+          <div class="actions">
+            <span class="linkBtn" title="Optional: add repo link later">🔗 Case Study</span>
+            <span class="linkBtn" title="Optional: add repo link later">💻 Repo</span>
+          </div>
+        </article>
 
-        <div class="box">
-          <p class="projTitle">BNSF Railway — Claims Processing System</p>
-          <p class="projSub">Workflow platform • Audit trail • Role-based access</p>
-          <p style="margin:0; color:var(--muted); font-size:14px;">
-            Workflow-driven platform to manage work-assignment disputes from submission through review and arbitration,
-            with strict rules and audit tracking.
+        <article class="project">
+          <h3>BNSF Railway — Claims Processing System</h3>
+          <div class="meta">Workflow platform • Audit trail • Role-based access</div>
+          <p>
+            Built a workflow-driven system to manage work-assignment disputes end-to-end with validation rules, tracking,
+            and transparency across stages.
           </p>
-          <b style="display:block; margin-top:10px;">Key Contributions</b>
           <ul>
-            <li>Implemented workflow rules, validations, and claim lifecycle tracking.</li>
-            <li>Built secure role-based access and audit logging for transparency and compliance.</li>
-            <li>Developed APIs to route claims and track decisions across stages.</li>
-            <li>Ensured data integrity and handled edge cases across the workflow.</li>
+            <li>Implemented workflow rules and claim lifecycle tracking across multiple stages.</li>
+            <li>Added RBAC and audit logging patterns to support compliance and traceability.</li>
+            <li>Developed APIs to route claims and track decisions with consistent data integrity.</li>
+            <li>Handled edge cases and ensured stable behavior under real-world usage patterns.</li>
           </ul>
-          <div class="techUsed"><b>Tech Used:</b> Backend APIs, Microservices, SQL, RBAC, Logging</div>
-        </div>
+          <div class="tech"><b>Tech:</b> Backend APIs, Microservices, SQL, RBAC, Logging</div>
+          <div class="actions">
+            <span class="linkBtn">🔗 Case Study</span>
+            <span class="linkBtn">💻 Repo</span>
+          </div>
+        </article>
 
-        <div class="box">
-          <p class="projTitle">Innovaccer — Healthcare EHR Platform</p>
-          <p class="projSub">EHR workflows • Integrations • Privacy-first</p>
-          <p style="margin:0; color:var(--muted); font-size:14px;">
-            Platform supporting electronic health records for US hospitals, enabling patient record workflows and secure system integrations.
+        <article class="project">
+          <h3>Innovaccer — Healthcare EHR Platform</h3>
+          <div class="meta">EHR workflows • Integrations • Privacy-first handling</div>
+          <p>
+            Supported EHR workflows for US hospital clients by building secure API capabilities and improving performance
+            for workflow-heavy operations.
           </p>
-          <b style="display:block; margin-top:10px;">Key Contributions</b>
           <ul>
-            <li>Built backend APIs for patient data and workflow processing.</li>
-            <li>Supported secure integrations and privacy-first handling of sensitive data.</li>
-            <li>Optimized queries and APIs for reliability and performance at scale.</li>
-            <li>Worked with cross-functional teams to deliver stable releases.</li>
+            <li>Built backend APIs supporting patient and clinical workflow needs.</li>
+            <li>Worked on secure integrations and privacy-first handling of sensitive data.</li>
+            <li>Optimized query patterns and improved API responsiveness for reliability.</li>
+            <li>Collaborated with teams to deliver stable releases and production fixes.</li>
           </ul>
-          <div class="techUsed"><b>Tech Used:</b> Python APIs, SQL, Integrations, Security best practices</div>
-        </div>
+          <div class="tech"><b>Tech:</b> Python APIs, SQL, Integrations, Security practices</div>
+          <div class="actions">
+            <span class="linkBtn">🔗 Case Study</span>
+            <span class="linkBtn">💻 Repo</span>
+          </div>
+        </article>
 
-        <div class="box">
-          <p class="projTitle">Independent Bank — Internal Banking Systems</p>
-          <p class="projSub">Secure services • Reporting • Dashboards</p>
-          <p style="margin:0; color:var(--muted); font-size:14px;">
-            Internal platform supporting operational workflows and reporting dashboards with secure services and reliable data access.
+        <article class="project">
+          <h3>Independent Bank — Internal Systems</h3>
+          <div class="meta">Secure services • Reporting • Dashboard support</div>
+          <p>
+            Delivered secure services and data-driven capabilities supporting internal banking operations and reporting,
+            with emphasis on stable integrations and access controls.
           </p>
-          <b style="display:block; margin-top:10px;">Key Contributions</b>
           <ul>
-            <li>Built backend services and APIs to support internal banking operations.</li>
-            <li>Implemented authentication/authorization patterns and access controls.</li>
-            <li>Optimized database queries and improved API performance for key flows.</li>
+            <li>Developed backend services and APIs supporting internal workflows and reporting.</li>
+            <li>Applied authentication and authorization patterns aligned with access requirements.</li>
+            <li>Improved database performance for key flows through query optimization.</li>
             <li>Supported UI integration and ensured end-to-end stability with QA.</li>
           </ul>
-          <div class="techUsed"><b>Tech Used:</b> Backend APIs, SQL, Security, Performance tuning</div>
-        </div>
+          <div class="tech"><b>Tech:</b> Backend APIs, SQL, Security patterns, Performance tuning</div>
+          <div class="actions">
+            <span class="linkBtn">🔗 Case Study</span>
+            <span class="linkBtn">💻 Repo</span>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section">
-      <div class="sectionHead"><h2>Contact</h2></div>
+    <section class="card" style="margin-top:16px;">
+      <div class="cardHead">
+        <h2>Let’s Connect</h2>
+      </div>
       <div class="rule"></div>
       <p style="margin:0; color:var(--muted); font-size:14px;">
         Open to C2C, remote, and onsite opportunities across frontend, backend, and full-stack engineering.
-        Best way to reach me: email or LinkedIn.
+        For quick reach, email is best — LinkedIn works too.
       </p>
+
+      <div class="contactRow" style="margin-top:14px;">
+        <a class="btn primary" href="mailto:tharunpudi4@gmail.com">✉️ Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+      </div>
     </section>
 
     <div class="footer">
       © <span id="year"></span> Tharun Pudi • Hosted on GitHub Pages
     </div>
+
   </div>
 
   <script>
