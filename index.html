@@ -7,16 +7,15 @@
 
   <style>
     :root{
-      --green:#2f8f72;         /* main sidebar green */
-      --green2:#2a7f66;        /* darker hover green */
-      --bg:#f5f7f8;            /* page background */
-      --card:#ffffff;          /* card bg */
+      --green:#2f8f72;
+      --green2:#2a7f66;
+      --bg:#f5f7f8;
+      --card:#ffffff;
       --text:#0f172a;
       --muted:#5b6472;
       --border:#e6eaee;
       --shadow: 0 10px 26px rgba(2,6,23,.08);
       --shadow2: 0 6px 18px rgba(2,6,23,.06);
-      --radius:14px;
     }
 
     *{ box-sizing:border-box; }
@@ -102,9 +101,9 @@
       background: rgba(255,255,255,.16);
       border:1px solid rgba(255,255,255,.18);
       transition:.15s ease;
-      font-size:14px;
-      font-weight:900;
+      padding:6px;
     }
+    .iconBtn svg{ display:block; }
     .iconBtn:hover{ background: rgba(255,255,255,.24); }
 
     .nav{
@@ -121,41 +120,12 @@
       border-radius:12px;
       font-weight:800;
       font-size:13px;
-
       background: rgba(255,255,255,.10);
       border: 1px solid rgba(255,255,255,.10);
     }
     .nav a:hover{
       background: rgba(255,255,255,.16);
       border-color: rgba(255,255,255,.22);
-      transform:none; /* remove jump */
-    }
-
-    .nav .small{
-      opacity:.92;
-      font-weight:650;
-      background: transparent;
-      border:1px solid rgba(255,255,255,.14);
-    }
-
-    .hire{
-      margin-top:14px;
-      display:flex;
-      justify-content:center;
-    }
-    .hire a{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      padding:10px 14px;
-      border-radius:12px;
-      font-weight:900;
-      font-size:13px;
-      background:#fff;
-      color: var(--green2);
-      border:1px solid rgba(255,255,255,.45);
-      box-shadow: 0 10px 18px rgba(0,0,0,.12);
     }
 
     /* Main */
@@ -169,7 +139,7 @@
       border-radius: 18px;
       box-shadow: var(--shadow);
       display:grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: 1fr;
       gap:18px;
       padding: 18px;
       align-items:center;
@@ -177,7 +147,6 @@
     @media (max-width: 980px){
       .app{ grid-template-columns: 1fr; }
       .sidebar{ position:relative; height:auto; }
-      .hero{ grid-template-columns: 1fr; }
     }
 
     .heroLeft{
@@ -220,36 +189,7 @@
       font-size:13px;
       box-shadow: 0 5px 14px rgba(2,6,23,.05);
     }
-    .btn.primary{
-      background: var(--green);
-      border-color: var(--green);
-      color:#fff;
-    }
-    .btn.primary:hover{ background: var(--green2); }
     .btn:hover{ border-color:#cfd6de; }
-
-    .heroRight{
-      border-radius: 14px;
-      overflow:hidden;
-      border:1px solid var(--border);
-      background:#eef2f6;
-      min-height: 190px;
-      display:grid;
-      place-items:center;
-    }
-    .heroRight img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-    }
-    .heroRight .placeholder{
-      color:#7a8699;
-      font-weight:800;
-      font-size:12px;
-      padding:14px;
-      text-align:center;
-    }
 
     /* Section */
     .section{
@@ -285,7 +225,7 @@
       line-height:1.65;
     }
 
-    /* Cards grid like screenshot */
+    /* Cards grid */
     .cards{
       margin-top:14px;
       display:grid;
@@ -298,6 +238,7 @@
     @media (max-width: 620px){
       .cards{ grid-template-columns: 1fr; }
     }
+
     .skillCard{
       background:#fff;
       border:1px solid var(--border);
@@ -308,7 +249,7 @@
     }
     .skillTop{
       display:flex;
-      align-items:center;
+      align-items:flex-start;
       gap:10px;
       margin-bottom:8px;
     }
@@ -322,17 +263,43 @@
       font-weight:950;
       color: var(--green2);
       font-size:14px;
+      flex: 0 0 auto;
     }
     .skillTitle{
       margin:0;
       font-size:13.5px;
       font-weight:950;
+      line-height:1.25;
     }
-    .skillDesc{
-      margin:0;
-      color:#5a6677;
+
+    /* Project content */
+    .projectMeta{
+      margin:8px 0 10px;
+      font-size:12.5px;
+      color:#6b7686;
+      font-weight:700;
+    }
+    .projectDesc{
+      margin:0 0 10px;
+      color:#556173;
+      font-size:13px;
+      line-height:1.55;
+    }
+    .projectList{
+      margin:0 0 10px 18px;
+      padding:0;
+      color:#556173;
       font-size:12.8px;
       line-height:1.55;
+    }
+    .projectTech{
+      font-size:12.6px;
+      color:#394556;
+      background:#f6f8fa;
+      border:1px solid var(--border);
+      padding:8px 10px;
+      border-radius:12px;
+      margin-top:10px;
     }
 
     /* Anchors spacing */
@@ -367,98 +334,66 @@
         backend, and full-stack development. Open to C2C, remote, and onsite opportunities.
       </div>
 
-      <!-- Keep links here as icons -->
+      <!-- Icons -->
       <div class="social">
+        <!-- Email -->
+        <a class="iconBtn" href="mailto:tharunpudi4@gmail.com" title="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1e73be">
+            <circle cx="12" cy="12" r="12"/>
+            <path fill="#fff" d="M6 8h12v8H6V8zm6 4L6 8h12l-6 4z"/>
+          </svg>
+        </a>
 
-  <!-- Email -->
-  <a class="iconBtn"
-     href="mailto:tharunpudi4@gmail.com"
-     title="Email">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#1e73be">
-      <circle cx="12" cy="12" r="12"/>
-      <path fill="#fff"
-        d="M6 8h12v8H6V8zm6 4L6 8h12l-6 4z"/>
-    </svg>
-  </a>
+        <!-- LinkedIn -->
+        <a class="iconBtn" href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2"
+           target="_blank" rel="noreferrer" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2">
+            <rect x="0" y="0" width="24" height="24" rx="4"/>
+            <path fill="#fff"
+              d="M6.94 9H4.5v10h2.44V9z
+                 M5.72 5.5a1.42 1.42 0 100 2.83 1.42 1.42 0 000-2.83z
+                 M20 13.5c0-2.2-1.18-3.5-3.1-3.5
+                 a2.68 2.68 0 00-2.4 1.3V9h-2.35v10h2.35v-5.3
+                 c0-1.4.5-2.3 1.8-2.3s1.6 1 1.6 2.4V19H20v-5.5z"/>
+          </svg>
+        </a>
 
-  <!-- LinkedIn -->
-  <a class="iconBtn"
-     href="https://www.linkedin.com/in/venkata-sai-tharun-pudi-abb4033a2"
-     target="_blank" rel="noreferrer"
-     title="LinkedIn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2">
-      <rect x="0" y="0" width="24" height="24" rx="4"/>
-      <path fill="#fff"
-        d="M6.94 9H4.5v10h2.44V9z
-           M5.72 5.5a1.42 1.42 0 100 2.83
-           1.42 1.42 0 000-2.83z
-           M20 13.5c0-2.2-1.18-3.5-3.1-3.5
-           a2.68 2.68 0 00-2.4 1.3V9h-2.35v10h2.35v-5.3
-           c0-1.4.5-2.3 1.8-2.3
-           s1.6 1 1.6 2.4V19H20v-5.5z"/>
-    </svg>
-  </a>
+        <!-- GitHub -->
+        <a class="iconBtn" href="https://github.com/TharunPudi" target="_blank" rel="noreferrer" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#000">
+            <path fill="#fff"
+              d="M12 .5A12 12 0 003.8 21.5c.6.1.8-.3.8-.6v-2.2
+                 c-3.3.7-4-1.6-4-1.6-.6-1.5-1.4-1.9-1.4-1.9
+                 -1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3
+                 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6
+                 -2.7-.3-5.6-1.4-5.6-6.2 0-1.4.5-2.6 1.3-3.5
+                 -.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.6 1.3
+                 a12.5 12.5 0 016.6 0c2.6-1.6 3.6-1.3 3.6-1.3
+                 .7 1.7.2 3 .1 3.3 .8.9 1.3 2.1 1.3 3.5
+                 0 4.8-2.9 5.9-5.6 6.2 .4.3.8 1 .8 2v3
+                 c0 .3.2.7.8.6A12 12 0 0012 .5z"/>
+          </svg>
+        </a>
 
-  <!-- GitHub -->
-  <a class="iconBtn"
-     href="https://github.com/TharunPudi"
-     target="_blank" rel="noreferrer"
-     title="GitHub">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#000">
-      <path fill="#fff"
-        d="M12 .5A12 12 0 003.8 21.5
-           c.6.1.8-.3.8-.6v-2.2
-           c-3.3.7-4-1.6-4-1.6
-           -.6-1.5-1.4-1.9-1.4-1.9
-           -1.1-.8.1-.8.1-.8
-           1.2.1 1.8 1.3 1.8 1.3
-           1.1 1.8 2.8 1.3 3.5 1
-           .1-.8.4-1.3.7-1.6
-           -2.7-.3-5.6-1.4-5.6-6.2
-           0-1.4.5-2.6 1.3-3.5
-           -.1-.3-.6-1.6.1-3.3
-           0 0 1-.3 3.6 1.3
-           a12.5 12.5 0 016.6 0
-           c2.6-1.6 3.6-1.3 3.6-1.3
-           .7 1.7.2 3 .1 3.3
-           .8.9 1.3 2.1 1.3 3.5
-           0 4.8-2.9 5.9-5.6 6.2
-           .4.3.8 1 .8 2v3
-           c0 .3.2.7.8.6
-           A12 12 0 0012 .5z"/>
-    </svg>
-  </a>
+        <!-- Medium -->
+        <a class="iconBtn" href="https://medium.com/@venkatasaitharunpudi" target="_blank" rel="noreferrer" title="Medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#000">
+            <rect x="0" y="0" width="24" height="24" rx="4"/>
+            <path fill="#fff"
+              d="M6 7h2.8l3.2 7.2L15.2 7H18v10h-1.8V9.3
+                 L12.9 17h-1.8L7.8 9.3V17H6V7z"/>
+          </svg>
+        </a>
 
-  <!-- Medium -->
-  <a class="iconBtn"
-     href="https://medium.com/@venkatasaitharunpudi"
-     target="_blank" rel="noreferrer"
-     title="Medium">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#000">
-      <rect x="0" y="0" width="24" height="24" rx="4"/>
-      <path fill="#fff"
-        d="M6 7h2.8l3.2 7.2
-           L15.2 7H18v10h-1.8V9.3
-           L12.9 17h-1.8L7.8 9.3V17H6V7z"/>
-    </svg>
-  </a>
-
-  <!-- Resume Download -->
-  <a class="iconBtn"
-     href="assets/resume/Venkata Sai Tharun Pudi.pdf"
-     download
-     title="Download Resume">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#2f8f72">
-      <circle cx="12" cy="12" r="12"/>
-      <path fill="#fff"
-        d="M12 5v8
-           M8.5 10.5L12 14l3.5-3.5
-           M7 18h10"
-        stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </a>
-
-</div>
+        <!-- Resume Download -->
+        <a class="iconBtn" href="assets/resume/Venkata Sai Tharun Pudi.pdf" download title="Download Resume">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#2f8f72">
+            <circle cx="12" cy="12" r="12"/>
+            <path d="M12 5v8 M8.5 10.5L12 14l3.5-3.5 M7 18h10"
+              stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </a>
+      </div>
 
       <nav class="nav">
         <a href="#about">👤 About Me</a>
@@ -483,7 +418,6 @@
             that support real-world enterprise needs.
           </p>
 
-          <!-- Hero: View portfolio + View resume (PDF) -->
           <div class="btnRow">
             <a class="btn" href="assets/resume/Venkata Sai Tharun Pudi.pdf" target="_blank" rel="noreferrer">
               📄 View Resume (PDF)
@@ -509,7 +443,7 @@
               <div class="skillIcon">⚛️</div>
               <p class="skillTitle">Frontend Engineering</p>
             </div>
-            <p class="skillDesc">
+            <p class="projectDesc">
               Build responsive React UIs, reusable components, dashboards, and clean integration with backend APIs.
             </p>
           </div>
@@ -519,8 +453,8 @@
               <div class="skillIcon">🔧</div>
               <p class="skillTitle">Backend APIs</p>
             </div>
-            <p class="skillDesc">
-              Design and develop REST APIs using Python frameworks with secure auth, validation, and error handling.
+            <p class="projectDesc">
+              Design and develop REST APIs with secure auth, validation, error handling, and clean contracts.
             </p>
           </div>
 
@@ -529,8 +463,8 @@
               <div class="skillIcon">🧩</div>
               <p class="skillTitle">Microservices</p>
             </div>
-            <p class="skillDesc">
-              Service decomposition, scalable patterns, observability, and resilient integrations for enterprise workflows.
+            <p class="projectDesc">
+              Service decomposition, scalability patterns, observability, and resilient integrations for enterprise workflows.
             </p>
           </div>
 
@@ -539,48 +473,8 @@
               <div class="skillIcon">☁️</div>
               <p class="skillTitle">Cloud & DevOps</p>
             </div>
-            <p class="skillDesc">
-              AWS deployments, Docker, CI/CD pipelines, and delivery practices that support stable releases.
-            </p>
-          </div>
-
-          <div class="skillCard">
-            <div class="skillTop">
-              <div class="skillIcon">🗄️</div>
-              <p class="skillTitle">Databases</p>
-            </div>
-            <p class="skillDesc">
-              PostgreSQL/MySQL data modeling, query optimization, and ensuring consistency across services.
-            </p>
-          </div>
-
-          <div class="skillCard">
-            <div class="skillTop">
-              <div class="skillIcon">🔒</div>
-              <p class="skillTitle">Security</p>
-            </div>
-            <p class="skillDesc">
-              OAuth2/JWT patterns, secure coding, and protecting sensitive workflows with access control best practices.
-            </p>
-          </div>
-
-          <div class="skillCard">
-            <div class="skillTop">
-              <div class="skillIcon">✅</div>
-              <p class="skillTitle">Testing</p>
-            </div>
-            <p class="skillDesc">
-              Unit and integration testing approach, API testing with tools like Postman, and reliable release validation.
-            </p>
-          </div>
-
-          <div class="skillCard">
-            <div class="skillTop">
-              <div class="skillIcon">📈</div>
-              <p class="skillTitle">Delivery</p>
-            </div>
-            <p class="skillDesc">
-              Agile collaboration, code reviews, and building maintainable solutions that scale with business needs.
+            <p class="projectDesc">
+              AWS deployments, Docker, CI/CD pipelines, and stable delivery practices that support frequent releases.
             </p>
           </div>
         </div>
@@ -596,105 +490,101 @@
           A few representative projects from enterprise environments (descriptions are high-level and client-safe).
         </p>
 
-        <div class="skillCard">
-            <div class="skillTop">
-              <div class="skillIcon">🚆</div>
-              <p class="skillTitle">BNSF — Claims Workflow Platform</p>
-            </div>
-            <p class="skillDesc">
-              <h3>BNSF Railway — Claims Processing System</h3>
-          <div class="meta">Workflow platform • Audit trail • Role-based access</div>
-          <p>
-            Built a workflow-driven system to manage work-assignment disputes end-to-end with validation rules, tracking,
-            and transparency across stages.
-          </p>
-          <ul>
-            <li>Implemented workflow rules and claim lifecycle tracking across multiple stages.</li>
-            <li>Added RBAC and audit logging patterns to support compliance and traceability.</li>
-            <li>Developed APIs to route claims and track decisions with consistent data integrity.</li>
-            <li>Handled edge cases and ensured stable behavior under real-world usage patterns.</li>
-          </ul>
-          <div class="tech"><b>Tech:</b> Backend APIs, Microservices, SQL, RBAC, Logging</div>            </p>
-          </div>
-        
         <div class="cards">
+
+          <!-- Sysco -->
           <div class="skillCard">
             <div class="skillTop">
               <div class="skillIcon">🏢</div>
               <p class="skillTitle">Sysco — Enterprise Modernization</p>
             </div>
-            <p class="skillDesc">
-              <h3>Sysco — Enterprise Platform Modernization</h3>
-          <div class="meta">Enterprise modernization • Microservices • Cloud delivery</div>
-          <p>
-            Modernized enterprise workflows by building scalable services and improving integrations to support operational teams
-            and internal web experiences.
-          </p>
-          <ul>
-            <li>Built and maintained REST APIs and service components for critical workflows.</li>
-            <li>Improved reliability and performance with clean error handling and validation patterns.</li>
-            <li>Partnered with cross-functional teams to deliver features in Agile sprints.</li>
-            <li>Supported UI integration by aligning API contracts and data models.</li>
-          </ul>
-          <div class="tech"><b>Tech:</b> Python, Django/FastAPI, React, PostgreSQL, AWS, Docker, CI/CD</div>            </p>
+            <div class="projectMeta">Enterprise modernization • Microservices • Cloud delivery</div>
+            <p class="projectDesc">
+              Modernized enterprise workflows by building scalable services and improving integrations to support operational teams
+              and internal web experiences.
+            </p>
+            <ul class="projectList">
+              <li>Built and maintained REST APIs and service components for critical workflows.</li>
+              <li>Improved reliability with validation, error handling, and stable integrations.</li>
+              <li>Aligned API contracts and data models to support UI integration.</li>
+              <li>Collaborated in Agile sprints with code reviews and production support.</li>
+            </ul>
+            <div class="projectTech"><b>Tech:</b> Python, Django/FastAPI, React, PostgreSQL, AWS, Docker, CI/CD</div>
           </div>
 
+          <!-- BNSF -->
+          <div class="skillCard">
+            <div class="skillTop">
+              <div class="skillIcon">🚆</div>
+              <p class="skillTitle">BNSF — Claims Workflow Platform</p>
+            </div>
+            <div class="projectMeta">Workflow platform • Audit trail • Role-based access</div>
+            <p class="projectDesc">
+              Built a workflow-driven system to manage work-assignment disputes end-to-end with validation rules, tracking,
+              and transparency across stages.
+            </p>
+            <ul class="projectList">
+              <li>Implemented workflow rules and claim lifecycle tracking across multiple stages.</li>
+              <li>Applied RBAC patterns and audit logging to support traceability.</li>
+              <li>Developed APIs to route claims and track decisions with strong data integrity.</li>
+              <li>Handled edge cases to ensure stable behavior under real-world usage.</li>
+            </ul>
+            <div class="projectTech"><b>Tech:</b> Backend APIs, Microservices, SQL, RBAC, Logging</div>
+          </div>
+
+          <!-- Healthcare -->
           <div class="skillCard">
             <div class="skillTop">
               <div class="skillIcon">🏥</div>
               <p class="skillTitle">Healthcare — EHR Platform</p>
             </div>
-            <p class="skillDesc">
-              <h3>Innovaccer — Healthcare EHR Platform</h3>
-          <div class="meta">EHR workflows • Integrations • Privacy-first handling</div>
-          <p>
-            Supported EHR workflows for US hospital clients by building secure API capabilities and improving performance
-            for workflow-heavy operations.
-          </p>
-          <ul>
-            <li>Built backend APIs supporting patient and clinical workflow needs.</li>
-            <li>Worked on secure integrations and privacy-first handling of sensitive data.</li>
-            <li>Optimized query patterns and improved API responsiveness for reliability.</li>
-            <li>Collaborated with teams to deliver stable releases and production fixes.</li>
-          </ul>
-          <div class="tech"><b>Tech:</b> Python APIs, SQL, Integrations, Security practices</div>            </p>
+            <div class="projectMeta">EHR workflows • Integrations • Privacy-first handling</div>
+            <p class="projectDesc">
+              Supported EHR workflows for US hospital clients by building secure API capabilities and improving performance
+              for workflow-heavy operations.
+            </p>
+            <ul class="projectList">
+              <li>Built backend APIs supporting patient and clinical workflow needs.</li>
+              <li>Worked on secure integrations and privacy-first handling patterns.</li>
+              <li>Optimized database queries and improved API responsiveness.</li>
+              <li>Delivered stable releases and supported production fixes.</li>
+            </ul>
+            <div class="projectTech"><b>Tech:</b> Python APIs, SQL, Integrations, Security practices</div>
           </div>
 
+          <!-- Banking -->
           <div class="skillCard">
             <div class="skillTop">
               <div class="skillIcon">🏦</div>
               <p class="skillTitle">Banking — Internal Systems</p>
             </div>
-            <p class="skillDesc">
-              <h3>Independent Bank — Internal Systems</h3>
-          <div class="meta">Secure services • Reporting • Dashboard support</div>
-          <p>
-            Delivered secure services and data-driven capabilities supporting internal banking operations and reporting,
-            with emphasis on stable integrations and access controls.
-          </p>
-          <ul>
-            <li>Developed backend services and APIs supporting internal workflows and reporting.</li>
-            <li>Applied authentication and authorization patterns aligned with access requirements.</li>
-            <li>Improved database performance for key flows through query optimization.</li>
-            <li>Supported UI integration and ensured end-to-end stability with QA.</li>
-          </ul>
-          <div class="tech"><b>Tech:</b> Backend APIs, SQL, Security patterns, Performance tuning</div>            </p>
+            <div class="projectMeta">Secure services • Reporting • Dashboard support</div>
+            <p class="projectDesc">
+              Delivered secure services and data-driven capabilities supporting internal banking operations and reporting,
+              with emphasis on stable integrations and access controls.
+            </p>
+            <ul class="projectList">
+              <li>Developed backend services and APIs supporting internal workflows and reporting.</li>
+              <li>Applied authentication/authorization patterns aligned with access requirements.</li>
+              <li>Improved database performance for key flows through query optimization.</li>
+              <li>Supported UI integration and ensured end-to-end stability with QA.</li>
+            </ul>
+            <div class="projectTech"><b>Tech:</b> Backend APIs, SQL, Security patterns, Performance tuning</div>
           </div>
+
         </div>
       </section>
 
-      <!-- CONTACT (no duplicate buttons) -->
+      <!-- CONTACT -->
       <section class="section anchor" id="contact">
         <div class="sectionHead">
           <div class="bar"></div>
           <h2>Contact</h2>
         </div>
         <p>
-          Open to <b>C2C</b>, <b>remote</b>, and <b>onsite</b> opportunities.
-          <br/>
-          Prefer roles across <b>frontend</b>, <b>backend</b>, and <b>full stack</b>.
-          <br/>
-          Best way to reach me: email or LinkedIn
+          Open to <b>C2C</b>, <b>remote</b>, and <b>onsite</b> opportunities.<br/>
+          Prefer roles across <b>frontend</b>, <b>backend</b>, and <b>full stack</b>.<br/>
+          Best way to reach me: Email or LinkedIn.
         </p>
       </section>
 
